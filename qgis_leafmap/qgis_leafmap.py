@@ -72,6 +72,9 @@ class QgisLeafmap:
         action.triggered.connect(callback)
         action.setEnabled(enabled_flag)
         action.setCheckable(checkable)
+        # Qt on macOS moves actions named "Settings" or "About ..." to the
+        # application menu, where they replace the ones of QGIS.
+        action.setMenuRole(QAction.MenuRole.NoRole)
 
         if status_tip is not None:
             action.setStatusTip(status_tip)

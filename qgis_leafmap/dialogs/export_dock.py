@@ -15,7 +15,6 @@ from urllib.parse import parse_qsl, urlsplit, urlencode
 
 import numpy as np
 import requests
-from PIL import Image
 
 from qgis.PyQt.QtCore import Qt, QCoreApplication
 from qgis.PyQt.QtWidgets import (
@@ -51,6 +50,11 @@ try:
     gdal.UseExceptions()
 except ImportError:  # pragma: no cover - handled with error message
     gdal = None
+
+try:
+    from PIL import Image
+except ImportError:  # handled with error message
+    Image = None
 
 
 EARTH_RADIUS = 6378137.0
@@ -780,6 +784,15 @@ class ExportDockWidget(QDockWidget):
         if gdal is None:
             QMessageBox.critical(
                 self, "Export Error", "GDAL Python bindings are not available."
+            )
+            return
+
+        if Image is None:
+            QMessageBox.critical(
+                self,
+                "Export Error",
+                "The Pillow Python package is not available. Install Pillow in the "
+                "Python environment of QGIS and restart QGIS to export layers.",
             )
             return
 
